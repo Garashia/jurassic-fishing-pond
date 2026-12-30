@@ -2,106 +2,89 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#172d2a">
 <title>ジュラ紀の釣り堀</title>
-<style>
-:root{color-scheme:dark;--ink:#f3ecd5;--muted:#acb5a0;--gold:#e9bb73;--panel:#223a32;--line:#3e5343;--dark:#152a26}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 40% -15%,#385546 0,#172d2a 60%,#112321 100%);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #fff3a7;outline-offset:4px}main{max-width:1160px;margin:auto;padding:32px 24px 40px}
-header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}.wordmark{display:flex;gap:14px;align-items:center}.mark{width:50px;height:50px;display:grid;place-items:center;border:1px solid #8aa070;border-radius:16px;background:#344f3d;font-size:28px;box-shadow:inset 0 0 0 4px #2b4035}.eyebrow{font-size:11px;letter-spacing:.22em;color:#b8c9a9;margin:0 0 4px;font-weight:750}h1{font-size:clamp(23px,4vw,37px);letter-spacing:.025em;margin:0;line-height:1.18;font-weight:820}header .edition{color:#a4b9a3;font-size:12px;white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px}.left{min-width:0}.world{position:relative;overflow:hidden;border-radius:21px 21px 0 0;border:1px solid #60785b;background:#769a80;aspect-ratio:1.6;min-height:260px}canvas#pond{width:100%;height:100%;display:block;position:absolute;inset:0}.scene-top{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.location{background:#163a33ce;border:1px solid #e3e7bd50;border-radius:12px;padding:9px 13px;box-shadow:0 4px 18px #1c382b44}.location small{display:block;color:#d4dfbb;font-size:10px;letter-spacing:.12em}.location strong{font-size:15px}.stats{display:flex;gap:10px;padding:11px 13px;border-radius:12px;background:#163a33d9;border:1px solid #e3e7bd50;font-variant-numeric:tabular-nums}.stats div{min-width:54px}.stats small{display:block;color:#c4d2b4;font-size:10px}.stats b{font-size:18px;line-height:1.15;color:#ffe2a3}.scene-bottom{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:end;justify-content:space-between;gap:12px;pointer-events:none}.phase{background:#15352bd9;border:1px solid #d9dbb86b;border-radius:9px;padding:8px 12px;font-size:12px;color:#f0efcb}.phase i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#b0c68b;margin-right:7px}.phase[data-state="bite"]{background:#893e25;color:#fff4cf}.phase[data-state="bite"] i{background:#ffe282;box-shadow:0 0 10px #ffec9d}.result{max-width:55%;padding:9px 13px;border-radius:9px;background:#1c3b32ef;font-size:13px;line-height:1.45;opacity:0;transform:translateY(5px);transition:.18s;box-shadow:0 5px 15px #172a2633}.result.show{opacity:1;transform:none}.controls{background:#243c33;border:1px solid #52674b;border-top:0;border-radius:0 0 19px 19px;padding:20px;box-shadow:0 12px 30px #0a171633}.instruction{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:15px}.instruction h2{font-size:19px;margin:0 0 5px}.instruction p{font-size:13px;line-height:1.5;color:#c3cdb7;margin:0}.key{border:1px solid #6f7c65;border-radius:6px;padding:4px 9px;font-size:11px;color:#dae1ca;white-space:nowrap;box-shadow:0 2px 0 #10241e}.meter{height:7px;background:#142a24;border-radius:20px;overflow:hidden;margin-bottom:14px}.meter span{display:block;width:0;height:100%;background:#d8bc76;border-radius:20px}.meter.bite span{background:#f6b24f}.cast{width:100%;background:linear-gradient(180deg,#f4d08d,#d9a755);color:#283126;border:1px solid #ffe3aa;border-radius:12px;min-height:57px;font-size:19px;font-weight:850;letter-spacing:.025em;box-shadow:0 4px 0 #956b39,0 7px 17px #12251d88;transition:transform .12s,filter .12s}.cast:hover{filter:brightness(1.08)}.cast:active{transform:translateY(3px);box-shadow:0 1px 0 #956b39}.cast.waiting{background:#435b48;border-color:#788c63;color:#e6ecd5;box-shadow:0 4px 0 #293f32}.cast.bite{background:linear-gradient(#ffda80,#ed8f42);animation:pulse .5s alternate infinite}@keyframes pulse{to{filter:brightness(1.18);box-shadow:0 4px 0 #9c4f2a,0 0 22px #ffbe65a0}}
-.side{display:flex;flex-direction:column;gap:15px}.panel{background:linear-gradient(145deg,#2a4136,#213930);border:1px solid #4d634b;border-radius:17px;padding:18px;box-shadow:0 8px 26px #101f1b44}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.panel h2{font-size:17px;margin:0;letter-spacing:.03em}.count{color:#efc886;font-weight:750;font-size:14px;font-variant-numeric:tabular-nums}.progress{height:6px;background:#142a24;border-radius:12px;overflow:hidden;margin-bottom:15px}.progress span{display:block;height:100%;background:#c6b778;width:0;transition:width .3s}.fish-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fish-card{background:#192f29;border:1px solid #425745;border-radius:10px;min-width:0;padding:9px 7px;text-align:center;position:relative}.fish-card img{width:100%;height:52px;object-fit:contain;display:block}.fish-card.locked img{filter:brightness(.3) saturate(0);opacity:.55}.fish-card strong{display:block;font-size:11px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fish-card small{display:block;color:#9bad92;font-size:10px;margin-top:2px}.fish-card .rarity{color:var(--rare,#b6ccab)}.fish-card .qty{position:absolute;right:6px;top:5px;font-size:10px;color:#e9cf95}.log{list-style:none;margin:0;padding:0;min-height:58px}.log li{display:flex;justify-content:space-between;gap:6px;padding:8px 0;border-top:1px solid #435846;font-size:12px;line-height:1.4}.log li:first-child{border-top:0;padding-top:0}.log small{color:#e4c087;white-space:nowrap}.empty{color:#a9ba9e;font-size:12px;line-height:1.6;margin:0}.foot{display:flex;justify-content:space-between;gap:12px;margin-top:17px;align-items:center;color:#a9b8a3;font-size:11px}.reset{background:none;border:0;color:#b3c2ae;text-decoration:underline;text-underline-offset:3px;padding:8px 0;font-size:11px}.reset:hover{color:white}.flash{animation:flash .55s}@keyframes flash{0%{box-shadow:inset 0 0 0 4px #fed88f}100%{box-shadow:none}}@media(max-width:820px){main{padding:22px 15px 30px}.layout{grid-template-columns:1fr;gap:15px}.side{display:grid;grid-template-columns:1.3fr 1fr}.fish-grid{grid-template-columns:repeat(3,1fr)}.world{aspect-ratio:1.52}}@media(max-width:540px){header{margin-bottom:17px}.mark{width:42px;height:42px;font-size:23px}.edition{display:none}.world{min-height:270px;aspect-ratio:1.37}.scene-top{top:11px;left:11px;right:11px}.location{padding:8px}.location strong{font-size:12px}.stats{padding:8px;gap:4px}.stats div{min-width:44px}.stats b{font-size:16px}.controls{padding:15px}.instruction h2{font-size:17px}.instruction p{font-size:12px}.key{display:none}.side{grid-template-columns:1fr}.fish-grid{grid-template-columns:repeat(3,1fr)}.scene-bottom{left:10px;right:10px;bottom:10px}.result{font-size:11px}.foot{align-items:flex-start}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<meta name="claude:search" content="ジュラ紀の入り江で古代魚を釣る3Dブラウザゲーム。実在した51種の魚とアンモナイトを、朝・昼・夕・夜と浅瀬・中層・深場を選んで釣り、図鑑を完成させる。">
+<meta name="description" content="ジュラ紀の入り江で古代魚を釣る3Dブラウザゲーム。実在した51種の魚を集めて図鑑を完成させよう。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1917">
+<link rel="stylesheet" href="./css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+<script type="module" src="./js/main.js"></script>
 </head>
-<body>
-<main>
-<header><div class="wordmark"><div class="mark" aria-hidden="true">🦕</div><div><p class="eyebrow">JURASSIC FISHING POND</p><h1>ジュラ紀の釣り堀</h1></div></div><span class="edition">古代魚コレクション</span></header>
-<div class="layout">
-<section class="left" aria-label="釣り場">
-<div class="world" id="world"><canvas id="pond" aria-hidden="true"></canvas>
-<div class="scene-top"><div class="location"><small>フィッシングスポット</small><strong>シダの入り江</strong></div><div class="stats"><div><small>釣果</small><b id="total">0</b></div><div><small>ポイント</small><b id="score">0</b></div></div></div>
-<div class="scene-bottom"><div id="phase" class="phase" data-state="idle"><i></i><span>釣りの準備中</span></div><div id="result" class="result" role="status" aria-live="polite"></div></div>
-</div>
-<div class="controls"><div class="instruction"><div><h2 id="instruction">さあ、釣りを始めよう</h2><p id="hint">竿を投げて、浮きが沈むのを待とう。</p></div><span class="key">SPACE</span></div><div id="meter" class="meter" aria-hidden="true"><span id="bar"></span></div><button type="button" id="cast" class="cast">🎣 投げる</button></div>
-</section>
-<aside class="side">
-<section class="panel"><div class="panel-head"><h2>古代の生き物図鑑</h2><span class="count" id="collection">0 / 6</span></div><div class="progress"><span id="progress"></span></div><div class="fish-grid" id="fishGrid"></div></section>
-<section class="panel"><div class="panel-head"><h2>最近の釣果</h2></div><ul class="log" id="log"></ul><p class="empty" id="empty">まだ釣れていないよ。入り江にはどんな生き物がいるかな？</p></section>
-</aside>
-</div>
-<footer class="foot"><span>釣果はこのブラウザに保存されます。図鑑はゲーム用の簡略表現です。</span><button class="reset" id="reset">記録をリセット</button></footer>
+<body data-state="loading">
+<canvas id="view" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+
+<main id="hud" inert>
+  <header class="top">
+    <div class="sign">
+      <h1>ジュラ紀の釣り堀</h1>
+      <p>釣果 <b id="total">0</b><span class="gap"></span>得点 <b id="score">0</b></p>
+    </div>
+    <div class="times" role="group" aria-label="時間帯" id="times"></div>
+    <nav class="tools" aria-label="メニュー">
+      <button type="button" id="openDex" class="tool wide"><span>図鑑</span><b id="count">0</b><small>/ 51</small></button>
+      <button type="button" id="sound" class="tool" aria-pressed="true" aria-label="音">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.500z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.500a7.8 7.8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg>
+      </button>
+      <button type="button" id="openSet" class="tool" aria-label="設定">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h3m5 0h8"/><circle cx="15.5" cy="7" r="2.4"/><circle cx="9.5" cy="17" r="2.4"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div id="mark" aria-hidden="true"><b>！</b></div>
+  <section class="deck" aria-label="釣り">
+    <p id="message" role="status" aria-live="polite"></p>
+    <div id="gauge" hidden>
+      <div class="bar"><i id="safe"></i><i id="fill"></i><i id="needle"></i></div>
+      <div class="ticks" id="ticks"></div>
+    </div>
+    <button type="button" id="act"><span id="actText">長押しで投げる</span><i id="timer"></i></button>
+    <p id="hint"></p>
+  </section>
+
+  <article id="card" hidden aria-labelledby="cName">
+    <div class="paper">
+      <p class="no"><span id="cNo"></span><span id="cRare"></span></p>
+      <h2 id="cName" tabindex="-1"></h2>
+      <p class="latin" id="cLatin" lang="la"></p>
+      <p class="size"><b id="cSize"></b><span id="cBest"></span></p>
+      <p class="text" id="cText"></p>
+      <dl><div><dt>仲間</dt><dd id="cGroup"></dd></div><div><dt>時代</dt><dd id="cEra"></dd></div><div><dt>産地</dt><dd id="cPlace"></dd></div></dl>
+      <span id="stamp" hidden>新発見</span>
+    </div>
+    <div class="row"><button type="button" id="again" class="primary"></button><button type="button" id="toDex" class="ghost">図鑑を見る</button></div>
+  </article>
 </main>
-<script>
-'use strict';
-const fish=[
-{id:'lep',name:'レピドテス',rare:'よくいる',color:'#b9c993',body:'#819a75',weight:35,points:10,shape:'round'},
-{id:'asp',name:'アスピドリンクス',rare:'よくいる',color:'#c2d2b1',body:'#789d9c',weight:28,points:15,shape:'long'},
-{id:'pac',name:'パキコルムス',rare:'めずらしい',color:'#99c6dd',body:'#517f9c',weight:16,points:30,shape:'swift'},
-{id:'amm',name:'アンモナイト',rare:'めずらしい',color:'#dfb777',body:'#a56842',weight:12,points:45,shape:'shell'},
-{id:'hyb',name:'ヒボドゥス',rare:'希少',color:'#c4afd9',body:'#7e7498',weight:7,points:75,shape:'shark'},
-{id:'lee',name:'リードシクティス',rare:'伝説',color:'#f3cd86',body:'#8d8586',weight:2,points:150,shape:'giant'}
-];
-const $=id=>document.getElementById(id),canvas=$('pond'),ctx=canvas.getContext('2d'),storageKey='jurassic-fishing-pond:v1';
-const fresh=()=>({counts:{},score:0,total:0,log:[]});
-let save=fresh();try{const x=JSON.parse(localStorage.getItem(storageKey));if(x&&typeof x==='object'&&x.counts&&Array.isArray(x.log)){save={...fresh(),...x};}}catch{}
-let state='idle',started=0,deadline=0,biteStart=0,waitDuration=0,lastResult=0,castTime=0,catchTime=0;
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const palette={'よくいる':'#a9cc98','めずらしい':'#90c8ec','希少':'#c8b1ea','伝説':'#f6cd7a'};
-function sprite(f){const c=document.createElement('canvas');c.width=160;c.height=88;const g=c.getContext('2d');g.translate(80,44);g.lineJoin='round';g.lineCap='round';
-function path(points,fill,stroke='#263e38',width=2){g.beginPath();points.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fillStyle=fill;g.fill();g.strokeStyle=stroke;g.lineWidth=width;g.stroke()}
-if(f.shape==='shell'){g.fillStyle=f.body;g.beginPath();g.ellipse(-6,0,36,34,0,0,7);g.fill();g.strokeStyle='#e4bc83';g.lineWidth=3;g.beginPath();for(let a=0;a<Math.PI*4.9;a+=.11){let r=1.9*a;g.lineTo(-6+r*Math.cos(a),r*Math.sin(a))}g.stroke();for(let i=0;i<5;i++){g.beginPath();g.moveTo(15,14+i*3);g.quadraticCurveTo(54,28+i*2,65,12+i*5);g.strokeStyle=f.color;g.lineWidth=3;g.stroke()}return c.toDataURL()}
-const long=f.shape==='long',shark=f.shape==='shark',giant=f.shape==='giant',h=long?10:giant?23:shark?15:f.shape==='round'?25:18;
-path([[-39,0],[-66,-18],[-61,0],[-67,19]],f.color);
-if(shark||giant)path([[-10,-h+3],[-2,-h-24],[15,-h+1]],f.body);
-else path([[-15,-h+5],[4,-h-13],[17,-h+4]],f.body);
-g.beginPath();g.moveTo(-48,0);g.bezierCurveTo(-29,-h-8,18,-h-7,42,-h/2);g.quadraticCurveTo(long?71:54,-5,long?72:53,4);g.bezierCurveTo(29,h+10,-29,h+5,-48,0);g.fillStyle=f.body;g.fill();g.strokeStyle='#294139';g.lineWidth=2;g.stroke();
-g.beginPath();g.moveTo(-42,2);g.quadraticCurveTo(2,h+8,48,5);g.quadraticCurveTo(22,h/2,-42,2);g.fillStyle=f.color;g.fill();
-path([[4,5],[-14,24],[16,15]],f.color);g.fillStyle=f.color;g.beginPath();g.arc(31,-5,5,0,7);g.fill();g.fillStyle='#132f2c';g.beginPath();g.arc(32,-5,2.7,0,7);g.fill();g.strokeStyle='#d7ecb066';g.lineWidth=1.4;for(let x=-30;x<17;x+=9){g.beginPath();g.moveTo(x,-h*.55);g.quadraticCurveTo(x+8,0,x,h*.4);g.stroke()}return c.toDataURL()}
-const cards=fish.map(f=>{const el=document.createElement('div');el.className='fish-card locked';el.style.setProperty('--rare',palette[f.rare]);el.innerHTML='<span class="qty"></span><img alt="" src="'+sprite(f)+'"><strong>？？？</strong><small class="rarity">未発見</small>';$('fishGrid').append(el);return el});
-function redraw(){let discovered=0;fish.forEach((f,i)=>{const n=save.counts[f.id]||0,card=cards[i];if(n)discovered++;card.classList.toggle('locked',!n);card.querySelector('strong').textContent=n?f.name:'？？？';card.querySelector('small').textContent=n?f.rare:'未発見';card.querySelector('.qty').textContent=n?'×'+n:''});$('total').textContent=save.total;$('score').textContent=save.score;$('collection').textContent=discovered+' / '+fish.length;$('progress').style.width=discovered/fish.length*100+'%';$('empty').hidden=save.log.length>0;$('log').replaceChildren(...save.log.slice(0,5).map(id=>{const f=fish.find(e=>e.id===id),li=document.createElement('li');if(!f)return li;const name=document.createElement('span');name.textContent=f.name;const pts=document.createElement('small');pts.textContent='+'+f.points+' pt';li.append(name,pts);return li}))}
-function persist(){try{localStorage.setItem(storageKey,JSON.stringify(save))}catch{}}
-function phase(next){state=next;$('phase').dataset.state=next;$('cast').className='cast '+(next==='waiting'||next==='bite'?next:'');$('meter').classList.toggle('bite',next==='bite');const labels={idle:['釣りの準備中','さあ、釣りを始めよう','竿を投げて、浮きが沈むのを待とう。','🎣 投げる'],waiting:['あたりを待っています','静かに待とう…','浮きが沈んだら、すぐに釣り上げよう。','待機中…（押すと引き上げ）'],bite:['ヒット！','今だ！','時間内にボタンを押して釣り上げよう。','‼ 釣り上げる！'],result:['釣り終了','もう一度釣ろう','新しい生き物を見つけて、図鑑を完成させよう。','🎣 もう一度投げる']};const v=labels[next];$('phase').querySelector('span').textContent=v[0];$('instruction').textContent=v[1];$('hint').textContent=v[2];$('cast').textContent=v[3];$('bar').style.width='0%'}
-function message(s){$('result').textContent=s;$('result').classList.add('show');lastResult=performance.now()}
-function choose(){let n=Math.random()*fish.reduce((s,f)=>s+f.weight,0);for(const f of fish){n-=f.weight;if(n<0)return f}return fish[0]}
-function action(){const now=performance.now();if(state==='idle'||state==='result'){$('result').classList.remove('show');waitDuration=1800+Math.random()*3300;started=now;castTime=now;deadline=now+waitDuration;phase('waiting');return}if(state==='waiting'&&now>=deadline){biteStart=deadline;deadline=biteStart+2200;phase('bite')}if(state==='bite'&&now<=deadline){const f=choose(),first=!save.counts[f.id];save.counts[f.id]=(save.counts[f.id]||0)+1;save.total++;save.score+=f.points;save.log.unshift(f.id);save.log=save.log.slice(0,5);persist();redraw();catchTime=now;phase('result');message((first?'新発見！ ':'')+f.name+' を釣った！ +'+f.points+' pt');return}const early=state==='waiting';phase('result');message(early?'まだ早かった！':'逃げられた！ 次はきっと。')}
-$('cast').addEventListener('click',action);document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&e.target===document.body){e.preventDefault();action()}});$('reset').addEventListener('click',()=>{if(confirm('図鑑と釣果の記録をすべてリセットしますか？')){save=fresh();persist();redraw();phase('idle');$('result').classList.remove('show')}});
-// Original illustrated landscape, rendered without external assets.
-const W=960,H=600;
-function polygon(points,fill){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
-function ellipse(x,y,rx,ry,fill){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill()}
-function line(points,color,w=2){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.strokeStyle=color;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke()}
-function palm(x,y,s,c){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.strokeStyle=c;ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(-13,-53,7,-100);ctx.stroke();for(let i=0;i<8;i++){const a=(i/7)*Math.PI*2;ctx.save();ctx.translate(7,-100);ctx.rotate(a);ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(38,-19,65,-4);ctx.quadraticCurveTo(34,-4,11,7);ctx.closePath();ctx.fillStyle=c;ctx.fill();ctx.restore()}ctx.restore()}
-function fern(x,y,s,c){ctx.save();ctx.translate(x,y);ctx.scale(s,s);for(let i=0;i<7;i++){const a=-1.4+i*.45;ctx.save();ctx.rotate(a);line([[0,0],[0,-45]],c,2);for(let j=1;j<=6;j++){const z=j/6;polygon([[0,-z*45],[-(1-z)*18-4,-z*45+7],[0,-z*45+3]],c);polygon([[0,-z*45],[(1-z)*18+4,-z*45+7],[0,-z*45+3]],c)}ctx.restore()}ctx.restore()}
 
-function landscape(){const g=ctx.createLinearGradient(0,0,0,330);g.addColorStop(0,'#9bbda1');g.addColorStop(.75,'#e6d6a0');g.addColorStop(1,'#d4d7a3');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ellipse(720,115,60,60,'#e9d8a8');ellipse(720,115,48,48,'#f6e7b9');
-for(const [x,y,r] of [[100,86,59],[330,113,79],[840,67,66]]){ellipse(x,y,r,11,'#e4dfb25c');ellipse(x+35,y-5,r*.6,9,'#e4dfb25c')}
-polygon([[0,269],[0,196],[104,147],[168,205],[265,105],[339,196],[435,133],[526,206],[600,151],[682,205],[773,125],[890,196],[960,158],[960,270]],'#7e9e8a');
-polygon([[0,285],[0,237],[90,209],[144,245],[219,185],[297,243],[398,185],[476,241],[575,195],[655,228],[743,183],[841,229],[960,194],[960,285]],'#5d8d7c');polygon([[0,305],[0,267],[70,248],[130,264],[204,244],[320,278],[440,250],[523,274],[650,244],[751,259],[856,233],[960,259],[960,305]],'#386d60');
-for(let i=0;i<19;i++){let x=i*54-20,y=280+Math.sin(i*2)*7;palm(x,y,.55+(i%4)*.12,'#35634f')}
-polygon([[0,295],[80,278],[162,284],[257,278],[320,288],[467,278],[620,291],[748,276],[846,285],[960,277],[960,338],[0,338]],'#568271');
-// Sauropod on far bank
-ctx.save();ctx.translate(760,253);ctx.fillStyle='#375d4c';ellipse(0,2,42,15,'#375d4c');polygon([[-35,-3],[-69,-17],[-95,-12],[-63,-8],[-30,9]],'#375d4c');line([[26,0],[36,-18],[43,-45],[49,-70],[54,-85]],'#375d4c',13);ellipse(57,-85,12,7,'#375d4c');line([[-22,11],[-24,30],[-34,30]],'#375d4c',9);line([[20,10],[21,31],[30,31]],'#375d4c',9);ctx.restore();
-const water=ctx.createLinearGradient(0,306,0,600);water.addColorStop(0,'#78a99a');water.addColorStop(.22,'#518c83');water.addColorStop(.68,'#28675f');water.addColorStop(1,'#184b45');ctx.fillStyle=water;ctx.fillRect(0,306,W,294);
-for(let i=0;i<80;i++){const x=((i*137+31)%980),y=316+((i*43)%260),w=12+(i*19)%90;line([[x,y],[x+w,y]],i%3===0?'#c1d9aa30':'#b4d4b51b',1+(i%3)*.5)}
-polygon([[0,481],[92,467],[178,487],[244,535],[300,600],[0,600]],'#334f37');polygon([[0,505],[94,480],[181,506],[233,549],[283,600],[0,600]],'#456345');for(let i=0;i<8;i++)fern(13+i*34,565+Math.sin(i)*19,1.1+(i%3)*.23,i%2?'#6c8951':'#91a460');palm(28,532,1.65,'#273e34');palm(113,555,1.16,'#35563f');
-polygon([[0,552],[195,505],[319,552],[166,600],[0,600]],'#74664a');for(let i=0;i<11;i++){let x=i*24-1;line([[x,552-i*4.8],[x+111,594-i*4.8]],'#4b5040',3)}line([[0,552],[195,505],[319,552]],'#b5a176',5);
-ellipse(175,530,28,8,'#333e3555');line([[171,527],[204,452],[283,375],[365,328]],'#253d32',7);line([[203,452],[285,376],[365,328]],'#a49e6d',3);ellipse(191,492,9,10,'#39463a');}
+<dialog id="dex" aria-labelledby="dexTitle">
+  <header>
+    <h2 id="dexTitle">古代魚図鑑</h2>
+    <p class="tally"><b id="dexCount">0</b> / 51種</p>
+    <div class="seg" role="group" aria-label="表示する魚" id="filter">
+      <button type="button" data-f="all" aria-pressed="true">すべて</button><button type="button" data-f="got" aria-pressed="false">釣った魚</button><button type="button" data-f="yet" aria-pressed="false">まだの魚</button>
+    </div>
+    <button type="button" class="close" data-close aria-label="図鑑を閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </header>
+  <div class="tray"><ul id="grid"></ul><p id="none" hidden></p></div>
+</dialog>
 
-canvas.width=W;canvas.height=H;landscape();const background=document.createElement('canvas');background.width=W;background.height=H;background.getContext('2d').drawImage(canvas,0,0);
-function resize(){const ratio=Math.min(devicePixelRatio||1,2),r=canvas.getBoundingClientRect();canvas.width=Math.max(1,Math.round(r.width*ratio));canvas.height=Math.max(1,Math.round(r.height*ratio));}
-resize();new ResizeObserver(resize).observe(canvas);
-function frame(now){if(state==='waiting'&&now>=deadline){biteStart=now;deadline=now+2200;phase('bite')}else if(state==='bite'&&now>=deadline){phase('result');message('逃げられた！ 次はきっと。')}
-if(state==='waiting')$('bar').style.width=Math.min(98,(now-started)/waitDuration*100)+'%';if(state==='bite')$('bar').style.width=Math.max(0,(deadline-now)/2200*100)+'%';
-ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);ctx.drawImage(background,0,0);
-const t=reduced?0:now*.001;
-for(let i=0;i<18;i++){const x=(i*131+t*13)%W,y=329+(i*37)%238;line([[x,y],[x+22+(i%4)*10,y]],'#d6ebc435',2)}
-if(state==='waiting'||state==='bite'){
-const fly=Math.min(1,(now-castTime)/550),bx=365+(526-365)*fly,by=328+(410-328)*fly-Math.sin(fly*Math.PI)*80+(state==='bite'?11+Math.sin(t*27)*9:Math.sin(t*3)*2);
-ctx.beginPath();ctx.moveTo(365,328);ctx.quadraticCurveTo(430,300,bx,by);ctx.strokeStyle='#dfdec8';ctx.lineWidth=1.5;ctx.stroke();
-for(let i=0;i<3;i++){const r=10+((t*18+i*14)%42);ctx.beginPath();ctx.ellipse(bx,by+8,r,r*.27,0,0,Math.PI*2);ctx.strokeStyle=state==='bite'?'#ffe09b':'#d7eccd80';ctx.lineWidth=state==='bite'?2:1;ctx.stroke()}
-ellipse(bx,by,7,10,'#eee3bd');ellipse(bx,by-5,7,6,'#e97b4d');line([[bx,by-9],[bx,by-17]],'#f5e6bd',2);
-if(state==='bite'){ctx.font='bold 30px sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff2ae';ctx.fillText('!',bx,by-29);}}
-if(state==='result'&&catchTime&&now-catchTime<900){const p=(now-catchTime)/900;for(let i=0;i<9;i++){const a=i/9*Math.PI*2;ellipse(526+Math.cos(a)*p*88,410+Math.sin(a)*p*38,3*(1-p)+1,3*(1-p)+1,'#fff0bc')}}requestAnimationFrame(frame)}
-redraw();phase('idle');requestAnimationFrame(frame);
-</script>
+<dialog id="set" aria-labelledby="setTitle">
+  <header><h2 id="setTitle">設定</h2><button type="button" class="close" data-close aria-label="設定を閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+  <div class="form">
+    <label for="volume">音量</label><input type="range" id="volume" min="0" max="100" step="5">
+    <span id="qLabel">画質</span><div class="seg" role="group" aria-labelledby="qLabel" id="quality"></div>
+    <p class="note">画質を変えると、入り江を読み込み直します。動きが重いときは「軽い」を選んでください。</p>
+    <h3>遊びかた</h3>
+    <ol><li>ボタンを長押しして、はなすと投げます。強いほど遠く、深い場所へ届きます。</li><li>浮きがしっかり沈んだら、すぐ押します。</li><li>押すと糸を巻き、はなすとゆるみます。張りすぎると切れ、たるみすぎると逃げられます。</li></ol>
+    <p class="note">パソコンでは Space キーでも遊べます。釣った魚はドラッグで回せます。魚の色と模様は創作です。</p>
+    <div class="danger"><button type="button" id="reset" class="ghost">記録を消す</button>
+      <div id="sure" hidden><p>図鑑と釣果をすべて消します。元には戻せません。</p><button type="button" id="resetYes" class="primary">消す</button><button type="button" id="resetNo" class="ghost">やめる</button></div></div>
+  </div>
+</dialog>
+
+<div id="boot"><div><p class="title">ジュラ紀の釣り堀</p><p id="bootText" role="status">準備しています</p><div class="line"><i id="bootBar"></i></div></div></div>
+<noscript><p class="nojs">このゲームには JavaScript が必要です。</p></noscript>
 </body>
 </html>
